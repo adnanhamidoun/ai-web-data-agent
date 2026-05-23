@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Agentes Web — Cuando la IA empieza a trabajar</title>
+  <meta name="description" content="Charla técnica: agentes de IA para web scraping inteligente. De una petición en español a JSON y alertas móviles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav id="slide-nav" aria-label="Navegación de diapositivas">
+    <button class="nav-dot active" data-slide="0" aria-label="Diapositiva 1: Portada"></button>
+    <button class="nav-dot" data-slide="1" aria-label="Diapositiva 2: Problema"></button>
+    <button class="nav-dot" data-slide="2" aria-label="Diapositiva 3: Evolución"></button>
+    <button class="nav-dot" data-slide="3" aria-label="Diapositiva 4: Avances y límites"></button>
+    <button class="nav-dot" data-slide="4" aria-label="Diapositiva 5: La combinación"></button>
+    <button class="nav-dot" data-slide="5" aria-label="Diapositiva 6: LLM y VLM"></button>
+    <button class="nav-dot" data-slide="6" aria-label="Diapositiva 7: Cómo implementarlo"></button>
+    <button class="nav-dot" data-slide="7" aria-label="Diapositiva 8: Crawl4AI"></button>
+    <button class="nav-dot" data-slide="8" aria-label="Diapositiva 9: Reto"></button>
+    <button class="nav-dot" data-slide="9" aria-label="Diapositiva 10: Tres páginas difíciles"></button>
+    <button class="nav-dot" data-slide="10" aria-label="Diapositiva 11: Reglas del juego"></button>
+    <button class="nav-dot" data-slide="11" aria-label="Diapositiva 12: Demo"></button>
+  </nav>
+
+  <div id="progress-bar"><div id="progress-fill"></div></div>
+  <div id="slide-counter"><span id="current-slide">01</span> / <span id="total-slides">10</span></div>
+  <div id="keyboard-hint">
+    <span class="key">←</span> <span class="key">→</span> para navegar &nbsp;|&nbsp; <span class="key">F</span> pantalla completa
+  </div>
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- SLIDE 1 -->
+  <section class="slide slide--cover active" id="slide-0" data-theme="cover">
+    <div class="orb orb--1"></div>
+    <div class="orb orb--2"></div>
+    <div class="orb orb--3"></div>
+    <div class="slide__content">
+      <div class="badge animate-in" data-delay="150">
+        <span class="badge__icon">⚡</span>
+        <span>CHARLA TÉCNICA · AGENTES WEB</span>
+      </div>
+      <h1 class="cover__title animate-in" data-delay="350">
+        <span class="title-line title-line--gradient">Agentes Web</span>
+        <span class="title-line title-line--sub">Cuando la IA deja de responder</span>
+        <span class="title-line title-line--accent">y empieza a <em>trabajar</em></span>
+      </h1>
+      <div class="cover__hero animate-in" data-delay="650">
+        <div class="hero-glow"></div>
+        <img src="assets/img/ai_eye_hero.png" alt="IA observando la web" class="hero-img">
+      </div>
+      <blockquote class="cover__quote animate-in" data-delay="950">
+        <p>"Una frase en español entra por un lado.<br>
+        <strong>Por el otro salen datos JSON y una alerta en el móvil.</strong>"</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide slide--context" id="slide-1" data-theme="context">
+    <div class="orb orb--purple-1"></div>
+    <div class="orb orb--purple-2"></div>
+    <div class="slide__content">
+      <div class="section-label animate-in" data-delay="100">
+        <span class="label-number">02</span>
+        <span class="label-line"></span>
+        <span class="label-text">INTRODUCCIÓN</span>
+      </div>
+      <h2 class="slide__title animate-in" data-delay="250">
+        Recordad: una IA sin datos<br><span class="text-purple">no sirve para nada</span>
+      </h2>
+      <p class="slide__subtitle animate-in" data-delay="400">
+        En nuestro rol, una parte clave del trabajo es saber conseguir datos.
+        Una de las formas más importantes de hacerlo es el web scraping.
+      </p>
+
+      <div class="context-layout animate-in" data-delay="600">
+        <div class="context-info">
+          <div class="context-quote">
+            <p>"Tener nociones básicas de web scraping no es opcional: es entender cómo conseguimos materia prima para la IA."</p>
+          </div>
+          <div class="use-cases">
+            <h3 class="use-cases__title">Por qué nos importa</h3>
+            <div class="use-case-chips">
+              <span class="use-chip">📊 Crear datasets</span>
+              <span class="use-chip">🔎 Investigar fuentes</span>
+              <span class="use-chip">🏷️ Vigilar precios</span>
+              <span class="use-chip">📰 Monitorizar noticias</span>
+              <span class="use-chip">⚙️ Automatizar tareas</span>
+              <span class="use-chip">🧠 Alimentar modelos</span>
+            </div>
+          </div>
+          <div class="context-key-idea">
+            <div class="key-idea-icon">💡</div>
+            <p><strong>Web scraping es convertir una web pensada para humanos</strong><br>en datos que puede usar una máquina.</p>
+          </div>
+        </div>
+        <div class="context-visual">
+          <img src="assets/img/web_scraping_concept.png" alt="Web scraping como transformación de web a datos" class="context-img">
+          <div class="visual-transform">
+            <div class="transform-from"><span class="transform-icon">🌐</span><span>Web visual</span></div>
+            <div class="transform-arrow">→</div>
+            <div class="transform-to"><span class="transform-icon">📦</span><span>Datos útiles</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide slide--evolution" id="slide-2" data-theme="evolution">
+    <div class="orb orb--orange-1"></div>
+    <div class="orb orb--blue-1"></div>
+    <div class="slide__content">
+      <div class="section-label animate-in" data-delay="100">
+        <span class="label-number">03</span>
+        <span class="label-line"></span>
+        <span class="label-text">EVOLUCIÓN</span>
+      </div>
+      <h2 class="slide__title animate-in" data-delay="250">
+        ¿De dónde viene esto?<br>De <span class="text-orange">leer pantallas</span> a navegar webs modernas
+      </h2>
+      <p class="slide__subtitle animate-in" data-delay="400">
+        Antes de usar agentes conviene entender el camino: cada etapa resuelve un problema
+        y deja una idea que todavía usamos.
+      </p>
+
+      <div class="timeline timeline--learning animate-in" data-delay="600">
+        <div class="timeline__line"></div>
+        <div class="timeline__item">
+          <div class="timeline__dot timeline__dot--orange"></div>
+          <div class="timeline__era">Años 80</div>
+          <div class="timeline__card">
+            <div class="timeline__card-icon">🖥️</div>
+            <h4>Screen scraping</h4>
+            <p>Leer texto de pantallas y terminales sin API.</p>
+            <span class="learn-tag">Extraer de una interfaz humana</span>
+          </div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__dot timeline__dot--yellow"></div>
+          <div class="timeline__era">1993</div>
+          <div class="timeline__card">
+            <div class="timeline__card-icon">🕸️</div>
+            <h4>Crawlers</h4>
+            <p>Programas que recorren páginas y descubren enlaces.</p>
+            <span class="learn-tag">Navegar automáticamente</span>
+          </div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__dot timeline__dot--green"></div>
+          <div class="timeline__era">2000s</div>
+          <div class="timeline__card">
+            <div class="timeline__card-icon">🔧</div>
+            <h4>HTML parsing</h4>
+            <p>BeautifulSoup, Scrapy, reglas sobre etiquetas y clases.</p>
+            <span class="learn-tag">Convertir HTML en datos</span>
+          </div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__dot timeline__dot--blue"></div>
+          <div class="timeline__era">2010s</div>
+          <div class="timeline__card">
+            <div class="timeline__card-icon">🌐</div>
+            <h4>Navegadores</h4>
+            <p>Selenium y Playwright ejecutan JavaScript como un usuario real.</p>
+            <span class="learn-tag">Renderizar antes de extraer</span>
+          </div>
+        </div>
+        <div class="timeline__item">
+          <div class="timeline__dot timeline__dot--teal"></div>
+          <div class="timeline__era">2024+</div>
+          <div class="timeline__card">
+            <div class="timeline__card-icon">🧠</div>
+            <h4>Scraping con IA</h4>
+            <p>Modelos que ayudan a entender contenido y reducir reglas rígidas.</p>
+            <span class="learn-tag">Extraer por significado</span>
+          </div>
+        </div>
+      </div>
+      <blockquote class="evolution-quote animate-in" data-delay="900">
+        <p>"La evolución no sustituye lo anterior: lo apila.<br><strong>Cada mejora aparece porque la anterior se queda corta.</strong>"</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide slide--architecture" id="slide-3" data-theme="architecture">
+    <div class="orb orb--purple-1"></div>
+    <div class="orb orb--teal-2"></div>
+    <div class="slide__content">
+      <div class="section-label animate-in" data-delay="100">
+        <span class="label-number">04</span>
+        <span class="label-line"></span>
+        <span class="label-text">AVANCES Y LÍMITES</span>
+      </div>
+      <h2 class="slide__title animate-in" data-delay="250">
+        Cada avance arregla algo,<br>pero deja una <span class="text-purple">nueva limitación</span>
+      </h2>
+      <p class="slide__subtitle animate-in" data-delay="400">
+        Así fue creciendo el scraping: no por moda, sino porque la web iba cambiando
+        y las herramientas tenían que responder.
+      </p>
+
+      <div class="counter-grid animate-in" data-delay="600">
+        <div class="counter-card counter-card--blue">
+          <div class="counter-kicker">Lo que aparece</div>
+          <h4>Nueva capacidad</h4>
+          <p>Una técnica nueva permite extraer datos que antes eran difíciles o imposibles.</p>
+        </div>
+        <div class="counter-card counter-card--red">
+          <div class="counter-kicker">Lo que falta</div>
+          <h4>Nueva limitación</h4>
+          <p>Al resolver un problema aparece otro: escala, JavaScript, bloqueos, ruido o mantenimiento.</p>
+        </div>
+      </div>
+
+      <div class="counter-table animate-in" data-delay="760">
+        <div class="counter-row">
+          <div><strong>Screen scraping</strong><span>leer pantallas sin API</span></div>
+          <div>→</div>
+          <div><strong>Límite</strong><span>frágil, dependiente de la interfaz</span></div>
+        </div>
+        <div class="counter-row">
+          <div><strong>Crawlers</strong><span>recorrer enlaces automáticamente</span></div>
+          <div>→</div>
+          <div><strong>Límite</strong><span>descubren páginas, pero no entienden datos concretos</span></div>
+        </div>
+        <div class="counter-row">
+          <div><strong>HTML parsing</strong><span>selectores, etiquetas, tablas</span></div>
+          <div>→</div>
+          <div><strong>Límite</strong><span>se rompe si cambia el diseño o las clases</span></div>
+        </div>
+        <div class="counter-row">
+          <div><strong>Navegadores automatizados</strong><span>Selenium, Playwright, JavaScript real</span></div>
+          <div>→</div>
+          <div><strong>Límite</strong><span>siguen necesitando guiones y selectores específicos</span></div>
+        </div>
+        <div class="counter-row">
+          <div><strong>IA aplicada al scraping</strong><span>entender texto, contexto y objetivos</span></div>
+          <div>→</div>
+          <div><strong>Límite</strong><span>necesita buen contexto, control y validación</span></div>
+        </div>
+      </div>
+
+      <blockquote class="evolution-quote animate-in" data-delay="950">
+        <p>"La historia del scraping no es una herramienta ganadora.<br><strong>Es una cadena de mejoras para compensar límites anteriores.</strong>"</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide slide--selenium" id="slide-4" data-theme="brain">
+    <div class="orb orb--orange-1"></div>
+    <div class="orb orb--blue-1"></div>
+    <div class="slide__content">
+      <div class="section-label animate-in" data-delay="100">
+        <span class="label-number">05</span>
+        <span class="label-line"></span>
+        <span class="label-text">LA COMBINACIÓN</span>
+      </div>
+      <h2 class="slide__title animate-in" data-delay="250">
+        ¿Qué pasa si juntas todo?<br>Nace un <span class="text-orange">agente de scraping</span>
+      </h2>
+      <p class="slide__subtitle animate-in" data-delay="400">
+        No es una herramienta nueva aislada. Es la suma de varias capas que ya existían,
+        conectadas con un modelo capaz de entender el objetivo.
+      </p>
+
+      <div class="fusion-grid animate-in" data-delay="600">
+        <div class="fusion-source">
+          <div class="fusion-chip">Crawling</div>
+          <div class="fusion-chip">Navegador real</div>
+          <div class="fusion-chip">JavaScript</div>
+          <div class="fusion-chip">Limpieza HTML</div>
+          <div class="fusion-chip">Extracción JSON</div>
+          <div class="fusion-chip">LLMs</div>
+        </div>
+        <div class="fusion-plus">=</div>
+        <div class="fusion-result">
+          <div class="fusion-result__icon">🧠</div>
+          <h4>Agente moderno</h4>
+          <p>Un sistema que recibe una misión, decide cómo abordarla, navega, limpia, extrae y valida.</p>
+        </div>
+      </div>
+
+      <div class="capability-strip animate-in" data-delay="780">
+        <div><strong>Antes:</strong> “lee este selector”</div>
+        <div>→</div>
+        <div><strong>Ahora:</strong> “consigue este dato”</div>
+      </div>
+
+      <blockquote class="evolution-quote animate-in" data-delay="850">
+        <p>"La clave no es que una pieza sea mágica.<br><strong>La clave es orquestarlas para pasar de instrucciones a objetivos.</strong>"</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide slide--llm" id="slide-5" data-theme="muscle">
+    <div class="orb orb--teal-1"></div>
+    <div class="orb orb--teal-2"></div>
+    <div class="slide__content">
+      <div class="section-label animate-in" data-delay="100">
+        <span class="label-number">06</span>
+        <span class="label-line"></span>
+        <span class="label-text">ENTRAN LOS LLM/VLM</span>
+      </div>
+      <h2 class="slide__title animate-in" data-delay="250">
+        El cambio: ya no buscamos selectores,<br><span class="text-teal">buscamos significado</span>
+      </h2>
+      <p class="slide__subtitle animate-in" data-delay="400">
+        Un LLM entiende instrucciones y texto. Un VLM además puede mirar una captura:
+        interpreta la pantalla como una persona y decide qué acción tiene sentido.
+      </p>
+
+      <div class="vlm-layout animate-in" data-delay="600">
+        <div class="vlm-browser">
+          <div class="browser-bar">
+            <span></span><span></span><span></span>
+            <div>tienda.com/productos</div>
+          </div>
+          <div class="browser-screen">
+            <div class="cookie-modal">Aceptar cookies</div>
+            <div class="product-card-mock">
+              <strong>DualSense PS5</strong>
+              <span>69,99 €</span>
+              <button>Ver producto</button>
+            </div>
+            <div class="product-card-mock muted">
+              <strong>Juego PS5</strong>
+              <span>49,99 €</span>
+              <button>Comprar</button>
+            </div>
+          </div>
+        </div>
+        <div class="vlm-steps">
+          <div class="vlm-step">
+            <span>1</span>
+            <div><strong>Captura</strong><p>El navegador genera screenshot, texto visible y estructura de la página.</p></div>
+          </div>
+          <div class="vlm-step">
+            <span>2</span>
+            <div><strong>Interpretación</strong><p>El VLM entiende botones, popups, tarjetas, precios y jerarquía visual.</p></div>
+          </div>
+          <div class="vlm-step">
+            <span>3</span>
+            <div><strong>Decisión</strong><p>El modelo elige una acción: cerrar popup, hacer scroll, abrir enlace o extraer.</p></div>
+          </div>
+          <div class="vlm-step">
+            <span>4</span>
+            <div><strong>Acción</strong><p>La herramienta traduce la decisión a operaciones reales del navegador.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="capability-strip animate-in" data-delay="850">
+        <div><strong>Selector:</strong> “haz click en .btn-274”</div>
+        <div>→</div>
+        <div><strong>VLM:</strong> “haz click en aceptar cookies”</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide slide--architecture" id="slide-6" data-theme="extractor">
+    <div class="orb orb--purple-1"></div>
+    <div class="orb orb--teal-2"></div>
+    <div class="slide__content">
+      <div class="section-label animate-in" data-delay="100">
+        <span class="label-number">07</span>
+        <span class="label-line"></span>
+        <span class="label-text">CÓMO IMPLEMENTARLO</span>
+      </div>
+      <h2 class="slide__title animate-in" data-delay="250">
+        Vale, ¿y esto cómo se construye?<br><span class="text-purple">Dos caminos posibles</span>
+      </h2>
+      <p class="slide__subtitle animate-in" data-delay="400">
+        O lo construyes pieza a pieza desde cero, o usas una librería/framework que ya trae
+        gran parte del trabajo resuelto.
+      </p>
+
+      <div class="implementation-grid implementation-grid--two animate-in" data-delay="600">
+        <div class="implementation-card implementation-card--hard">
+          <div class="implementation-icon">🧱</div>
+          <h4>Hacerlo a cero</h4>
+          <p class="implementation-subtitle">Máximo control, máximo coste.</p>
+          <ul>
+            <li>Playwright o Selenium</li>
+            <li>Gestión de cookies, waits, retries</li>
+            <li>Parseo HTML y limpieza propia</li>
+            <li>Prompts, schema, validación y logs</li>
+          </ul>
+        </div>
+        <div class="implementation-card implementation-card--chosen">
+          <div class="implementation-icon">🤖</div>
+          <h4>Usar algo ya hecho</h4>
+          <p class="implementation-subtitle">Menos coste y más foco en el caso de uso.</p>
+          <ul>
+            <li>Framework o librería especializada</li>
+            <li>Navegación, extracción o limpieza ya integradas</li>
+            <li>Menos código propio y menos mantenimiento</li>
+            <li>Menos control interno que hacerlo desde cero</li>
+          </ul>
+        </div>
+      </div>
+
+      <blockquote class="evolution-quote animate-in" data-delay="880">
+        <p>"La decisión no es solo técnica: depende de cuánto control necesitas,<br><strong>cuánto tiempo tienes y cuánto caos esperas en la web.</strong>"</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide slide--loop" id="slide-7" data-theme="crawler">
+    <div class="orb orb--teal-1"></div>
+    <div class="orb orb--purple-2"></div>
+    <div class="slide__content">
+      <div class="section-label animate-in" data-delay="100">
+        <span class="label-number">08</span>
+        <span class="label-line"></span>
+        <span class="label-text">NUESTRA ELECCIÓN</span>
+      </div>
+      <h2 class="slide__title animate-in" data-delay="250">
+        Nosotros elegimos apoyarnos en algo hecho:<br><span class="text-teal">Crawl4AI</span>
+      </h2>
+      <p class="slide__subtitle animate-in" data-delay="400">
+        Una librería pensada para crawling y scraping moderno, preparada para trabajar
+        con modelos de lenguaje y convertir webs en contexto limpio.
+      </p>
+
+      <div class="crawler-layout animate-in" data-delay="600">
+        <div class="crawler-hero">
+          <div class="crawler-logo">🕸️</div>
+          <h4>Crawl4AI</h4>
+          <p>El crawler hace el trabajo pesado de abrir, renderizar, limpiar y preparar contenido para un LLM.</p>
+          <div class="crawler-stack">
+            <span>Web</span>
+            <span>→</span>
+            <span>Navegador</span>
+            <span>→</span>
+            <span>Markdown</span>
+            <span>→</span>
+            <span>JSON</span>
+          </div>
+        </div>
+        <div class="crawler-points">
+          <div class="context-key-idea">
+            <div class="key-idea-icon">🌐</div>
+            <p><strong>Navegación real</strong><br>puede renderizar páginas modernas con JavaScript.</p>
+          </div>
+          <div class="context-key-idea">
+            <div class="key-idea-icon">🧹</div>
+            <p><strong>Limpieza de contenido</strong><br>reduce ruido: scripts, estilos, menús, overlays.</p>
+          </div>
+          <div class="context-key-idea">
+            <div class="key-idea-icon">📄</div>
+            <p><strong>Markdown para LLMs</strong><br>convierte una web enorme en texto útil y semántico.</p>
+          </div>
+          <div class="context-key-idea">
+            <div class="key-idea-icon">📦</div>
+            <p><strong>Extracción estructurada</strong><br>puede aplicar estrategias LLM para devolver JSON.</p>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="opportunity-quote animate-in" data-delay="860">
+        <p>"No elegimos Crawl4AI porque haga magia.<br><strong>Lo elegimos porque junta muchas piezas aburridas y nos deja centrarnos en el flujo inteligente.</strong>"</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide slide--question" id="slide-8" data-theme="challenge">
+    <div class="orb orb--purple-1"></div>
+    <div class="orb orb--blue-1"></div>
+    <div class="slide__content">
+      <div class="section-label animate-in" data-delay="100">
+        <span class="label-number">09</span>
+        <span class="label-line"></span>
+        <span class="label-text">EL RETO</span>
+      </div>
+      <h2 class="slide__title animate-in" data-delay="250">
+        Ahora empieza la iniciación:<br><span class="text-green">vamos a atacar 3 páginas incómodas</span>
+      </h2>
+      <p class="slide__subtitle animate-in" data-delay="400">
+        No páginas perfectas ni tablas limpias. Vamos a buscar datos donde normalmente
+        aparecen popups, JavaScript, ruido, tarjetas y estructuras poco agradecidas.
+      </p>
+
+      <div class="challenge-banner animate-in" data-delay="600">
+        <div class="challenge-number">3</div>
+        <div>
+          <h4>Misiones de extracción</h4>
+          <p>Una petición en lenguaje natural, una web realista y una salida JSON limpia.</p>
+        </div>
+      </div>
+
+      <div class="challenge-rules animate-in" data-delay="760">
+        <div><strong>Sin XPath</strong><span>no apuntamos a rutas frágiles</span></div>
+        <div><strong>Sin CSS fijo</strong><span>la página puede cambiar</span></div>
+        <div><strong>Con validación</strong><span>si falta algo, se marca</span></div>
+      </div>
+
+      <blockquote class="opportunity-quote animate-in" data-delay="900">
+        <p>"La gracia de la demo no es que funcione en una web fácil.<br><strong>La gracia es ver cómo se comporta cuando la web molesta.</strong>"</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide slide--problem" id="slide-9" data-theme="bosses">
+    <div class="orb orb--red-1"></div>
+    <div class="orb orb--red-2"></div>
+    <div class="slide__content">
+      <div class="section-label animate-in" data-delay="100">
+        <span class="label-number">10</span>
+        <span class="label-line"></span>
+        <span class="label-text">LOS 3 JEFES FINALES</span>
+      </div>
+      <h2 class="slide__title animate-in" data-delay="250">
+        Tres tipos de páginas que suelen dar <span class="text-red">dolor</span>
+      </h2>
+      <p class="slide__subtitle animate-in" data-delay="400">
+        Cada una prueba una habilidad distinta del pipeline.
+      </p>
+
+      <div class="boss-grid animate-in" data-delay="600">
+        <div class="boss-card boss-card--shop">
+          <div class="boss-icon">🛒</div>
+          <h4>Tienda online</h4>
+          <p class="boss-goal">Extraer productos, precios y disponibilidad.</p>
+          <ul>
+            <li>Contenido en tarjetas</li>
+            <li>Popups y banners</li>
+            <li>Precios mezclados con promociones</li>
+          </ul>
+        </div>
+        <div class="boss-card boss-card--news">
+          <div class="boss-icon">📰</div>
+          <h4>Noticias / contenido</h4>
+          <p class="boss-goal">Extraer titulares, enlaces y resumen.</p>
+          <ul>
+            <li>Mucho ruido visual</li>
+            <li>Publicidad y menús</li>
+            <li>Texto largo no tabular</li>
+          </ul>
+        </div>
+        <div class="boss-card boss-card--data">
+          <div class="boss-icon">📊</div>
+          <h4>Datos semi-estructurados</h4>
+          <p class="boss-goal">Extraer campos concretos desde listas o tablas.</p>
+          <ul>
+            <li>Fechas y formatos raros</li>
+            <li>Campos ausentes</li>
+            <li>Validación obligatoria</li>
+          </ul>
+        </div>
+      </div>
+
+      <blockquote class="problem-quote animate-in" data-delay="880">
+        <p>"Si el agente sobrevive a tarjetas, ruido y datos incompletos,<br><strong>ya no estamos enseñando un parser: estamos enseñando criterio.</strong>"</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- SLIDE 11 -->
+  <section class="slide slide--architecture" id="slide-10" data-theme="rules">
+    <div class="orb orb--purple-1"></div>
+    <div class="orb orb--teal-2"></div>
+    <div class="slide__content">
+      <div class="section-label animate-in" data-delay="100">
+        <span class="label-number">11</span>
+        <span class="label-line"></span>
+        <span class="label-text">REGLAS DEL JUEGO</span>
+      </div>
+      <h2 class="slide__title animate-in" data-delay="250">
+        Qué tiene que demostrar el agente<br><span class="text-purple">para aprobar la iniciación</span>
+      </h2>
+      <p class="slide__subtitle animate-in" data-delay="400">
+        No basta con abrir una web. Tiene que convertir una misión ambigua en datos útiles.
+      </p>
+
+      <div class="playbook-grid animate-in" data-delay="600">
+        <div class="playbook-step">
+          <span>1</span>
+          <h4>Entender</h4>
+          <p>Convertir la petición en objetivo, campos y criterios.</p>
+        </div>
+        <div class="playbook-step">
+          <span>2</span>
+          <h4>Navegar</h4>
+          <p>Renderizar la web real y superar ruido visual básico.</p>
+        </div>
+        <div class="playbook-step">
+          <span>3</span>
+          <h4>Destilar</h4>
+          <p>Reducir HTML enorme a Markdown útil para el modelo.</p>
+        </div>
+        <div class="playbook-step">
+          <span>4</span>
+          <h4>Estructurar</h4>
+          <p>Devolver JSON con campos dinámicos y valores ausentes controlados.</p>
+        </div>
+      </div>
+
+      <div class="pipeline-caption animate-in" data-delay="840">
+        <code>Objetivo</code>
+        <span>→</span>
+        <code>Web problemática</code>
+        <span>→</span>
+        <code>Markdown</code>
+        <span>→</span>
+        <code>JSON</code>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12 -->
+  <section class="slide slide--demo" id="slide-11" data-theme="demo">
+    <div class="orb orb--purple-1"></div>
+    <div class="orb orb--teal-1"></div>
+    <div class="slide__content">
+      <div class="section-label animate-in" data-delay="100">
+        <span class="label-number">12</span>
+        <span class="label-line"></span>
+        <span class="label-text">LA DEMO</span>
+      </div>
+      <h2 class="slide__title animate-in" data-delay="250">
+        Ahora sí: <span class="text-teal">la prueba en vídeo</span>
+      </h2>
+      <p class="slide__subtitle animate-in" data-delay="400">
+        Vamos a ver el flujo completo contra páginas reales: petición, navegación,
+        destilación, extracción y resultado final.
+      </p>
+      <div class="demo-video-frame animate-in" data-delay="600">
+        <video class="demo-video" src="assets/video/demo_charla_tecnica.mp4" controls preload="metadata"></video>
+      </div>
+      <blockquote class="opportunity-quote animate-in" data-delay="850">
+        <p>"La próxima evolución de la IA no será solo responder mejor.<br><strong>Será saber usar herramientas para conseguir cosas.</strong>"</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+
+# Local outputs and logs
+outputs/
+logs/
+*.log
+*.tmp
+*.bak
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large generated artifacts
+*.zip
+*.7z
+*.rar
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# Keep the video folder, but not the heavy rendered videos
+!app/assets/video/.gitkeep
+
+# Local notes / handoff files
+test.md
+
+# Presentation recordings and temporary exports
+recordings/
+exports/
+presentaciones_tecnicas/
+presentaciones-técnicas/
+presentaciones_tecnicas_*/

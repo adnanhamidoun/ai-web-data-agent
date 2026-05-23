@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cómo scrapear mejor usando IA y LLMs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="video_pitch.css">
+</head>
+<body>
+  <main class="deck">
+    <section class="slide active">
+      <div class="badge">Máster IA y Big Data · Tajamar Tech</div>
+      <h1>Cómo scrapear mejor usando IA y LLMs</h1>
+      <p class="lead">Si cada cambio de diseño te rompe Selenium, quizá el problema es depender demasiado de selectores.</p>
+      <div class="hero-flow">
+        <span>Selenium frágil</span>
+        <strong>→</strong>
+        <span>LLM + crawler</span>
+        <strong>→</strong>
+        <span>JSON útil</span>
+      </div>
+      <p class="speaker">Autor: <strong>Adnan Hamidoun El Habti</strong></p>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Dolor real</div>
+      <h2>Buscas “cómo scrapear una web” y acabas peleándote con Selenium</h2>
+      <div class="problem-grid">
+        <article>
+          <span>01</span>
+          <h3>Selectores rotos</h3>
+          <p>Hoy funciona <code>.price-card</code>. Mañana cambian la clase y el script cae.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Popups y cookies</h3>
+          <p>Antes de llegar al dato tienes que cerrar banners, modales y capas.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Mantenimiento eterno</h3>
+          <p>Cada web necesita excepciones, esperas, retries y reglas propias.</p>
+        </article>
+      </div>
+      <blockquote>El problema no es Selenium. El problema es usarlo como si la web fuera estable.</blockquote>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">La idea</div>
+      <h2>¿Y si en vez de decirle dónde está el dato, le dices qué dato necesitas?</h2>
+      <div class="prompt-demo">
+        <div class="prompt-box">
+          <small>Enfoque clásico</small>
+          <p>“Busca el texto dentro de <code>div.product-card span.price</code>”</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="output-box">
+          <small>Enfoque con LLM</small>
+          <p class="big-quote">“Extrae productos con nombre, precio, disponibilidad y enlace.”</p>
+        </div>
+      </div>
+      <p class="bottom-note">La página puede cambiar de estructura. El objetivo sigue siendo el mismo.</p>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Caso real</div>
+      <h2>Una tienda quiere vigilar precios de la competencia</h2>
+      <div class="case-layout">
+        <div class="case-story">
+          <h3>Con scraping clásico</h3>
+          <p>Hay que programar selectores para cada tienda, controlar popups, esperar JavaScript y arreglar el script cuando cambia el diseño.</p>
+          <p>Funciona, pero el mantenimiento se convierte en parte del trabajo.</p>
+        </div>
+        <div class="case-result">
+          <h3>Con LLM + crawler</h3>
+          <ul>
+            <li>El usuario pide productos, precios y disponibilidad.</li>
+            <li>El crawler renderiza y limpia la página.</li>
+            <li>El LLM estructura los datos según el objetivo.</li>
+            <li>El resultado sale como JSON reutilizable.</li>
+          </ul>
+        </div>
+      </div>
+      <blockquote>La mejora no es “scrapear más fuerte”. Es scrapear con más contexto.</blockquote>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Mi solución</div>
+      <h2>Un pequeño agente que convierte una petición en datos</h2>
+      <div class="pipeline">
+        <article>
+          <span>🧠</span>
+          <h3>Entiende</h3>
+          <p>Azure OpenAI convierte la petición en un contrato de extracción.</p>
+        </article>
+        <article>
+          <span>🌐</span>
+          <h3>Navega</h3>
+          <p>Crawl4AI abre la web, renderiza JavaScript y limpia ruido.</p>
+        </article>
+        <article>
+          <span>📦</span>
+          <h3>Estructura</h3>
+          <p>El LLM devuelve datos en JSON siguiendo campos dinámicos.</p>
+        </article>
+        <article>
+          <span>📱</span>
+          <h3>Avisa</h3>
+          <p>Opcionalmente envía un resumen por Telegram.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="eyebrow">Demo</div>
+      <h2>Ahora vamos a ver si realmente ahorra trabajo</h2>
+      <div class="demo-card">
+        <h3>Lo que quiero que se vea</h3>
+        <ul>
+          <li>No escribo XPath ni selectores CSS.</li>
+          <li>Describo el objetivo en lenguaje natural.</li>
+          <li>El sistema navega, limpia y devuelve JSON.</li>
+          <li>El resultado se puede reutilizar en una app, tabla o alerta.</li>
+        </ul>
+      </div>
+      <blockquote>Si vienes buscando otra forma de scrapear sin vivir pegado a selectores, esta es la idea.</blockquote>
+    </section>
+  </main>
+
+  <div class="fullscreen-hint">Pulsa <strong>F</strong> para pantalla completa</div>
+
+  <div class="controls">
+    <button id="prev">←</button>
+    <span id="counter">1 / 6</span>
+    <button id="next">→</button>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const counter = document.querySelector('#counter');
+    let current = 0;
+
+    function show(index) {
+      slides[current].classList.remove('active');
+      current = Math.max(0, Math.min(index, slides.length - 1));
+      slides[current].classList.add('active');
+      counter.textContent = `${current + 1} / ${slides.length}`;
+    }
+
+    document.querySelector('#prev').addEventListener('click', () => show(current - 1));
+    document.querySelector('#next').addEventListener('click', () => show(current + 1));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === ' ') show(current + 1);
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key.toLowerCase() === 'f') {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
